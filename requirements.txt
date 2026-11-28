@@ -1,0 +1,8 @@
+pypresence>=4.3.0
+winrt-runtime>=2.0.0
+winrt-Windows.Foundation>=2.0.0
+winrt-Windows.Foundation.Collections>=2.0.0
+winrt-Windows.Storage.Streams>=2.0.0
+winrt-Windows.Media.Control>=2.0.0
+pystray>=0.19.5
+pillow>=10.0.0
