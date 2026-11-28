@@ -4,7 +4,7 @@
 
 # Apple Music RPC
 
-**Show what you're listening to on Apple Music as a Discord "Listening toâ€¦" card.**
+**Show what you're listening to on Apple Music as a Discord "Listening to…" card.**
 Cover art, progress bar, and a one-click "Listen on Apple Music" button. Lives in your tray, no bot, no token.
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4?logo=windows&logoColor=white)
@@ -19,38 +19,38 @@ Cover art, progress bar, and a one-click "Listen on Apple Music" button. Lives i
 
 ```
  Listening to Apple Music
- â”Œâ”€â”€â”€â”€â”€â”€â”  Song Title
- â”‚ coverâ”‚  Artist Â· Lossless
- â”‚  art â”‚  â–¶ 2:09 â”â”â”â”â”â”â—â”€â”€â”€â”€â”€â”€ 3:49
- â””â”€â”€â”€â”€â”€â”€â”˜  [ Listen on Apple Music ]
+ ┌──────┐  Song Title
+ │ cover│  Artist · Lossless
+ │  art │  ▶ 2:09 ━━━━━━●────── 3:49
+ └──────┘  [ Listen on Apple Music ]
 ```
 
 Hover the cover to see the artist and album.
 
 ## Features
 
-- ðŸŽ§ **Real "Listening to" card**, the same style Spotify gets, not "Playing".
-- ðŸ–¼ï¸ **Cover art and track link** found automatically via the public iTunes Search API.
-- â±ï¸ **Live progress bar** that follows seeking and pausing.
-- â¸ï¸ **Pause = card disappears** (switchable), resume = card comes back.
-- ðŸ”” **Tray icon** with a Quit item. Single instance, auto-reconnects when Discord restarts.
-- ðŸ·ï¸ **Quality label** (e.g. `Lossless`) shown next to the artist, fully configurable.
-- ðŸŽ¤ **Optional synced lyrics** on the card via LRCLIB (off by default).
-- ðŸ”’ **Local only.** Talks to your Discord desktop app over local IPC. No bot, no login, no account token.
+- 🎧 **Real "Listening to" card**, the same style Spotify gets, not "Playing".
+- 🖼️ **Cover art and track link** found automatically via the public iTunes Search API.
+- ⏱️ **Live progress bar** that follows seeking and pausing.
+- ⏸️ **Pause = card disappears** (switchable), resume = card comes back.
+- 🔔 **Tray icon** with a Quit item. Single instance, auto-reconnects when Discord restarts.
+- 🏷️ **Quality label** (e.g. `Lossless`) shown next to the artist, fully configurable.
+- 🎤 **Optional synced lyrics** on the card via LRCLIB (off by default).
+- 🔒 **Local only.** Talks to your Discord desktop app over local IPC. No bot, no login, no account token.
 
 ## Requirements
 
 - Windows 10 / 11
 - The **Apple Music** app (Microsoft Store) or iTunes, signed in and playing
-- **Discord desktop** running, with *Settings â†’ Activity Privacy â†’ Share my activity* on
+- **Discord desktop** running, with *Settings → Activity Privacy → Share my activity* on
 
 ## Quick start
 
 ### Option A: use the exe
 
-[**⬇️ Download AppleMusicRPC.exe**](https://github.com/NotRell/apple-music-rpc/raw/main/AppleMusicRPC.exe) (~29 MB) and double-click it. Look for the red/black music-note icon in the system tray. Right-click â†’ **Quit** to stop.
+[**⬇️ Download AppleMusicRPC.exe**](https://github.com/NotRell/apple-music-rpc/raw/main/AppleMusicRPC.exe) (~29 MB) and double-click it. Look for the music-note icon in the system tray. Right-click → **Quit** to stop.
 
-> The exe is unsigned, so Windows SmartScreen may warn you. Choose **More info â†’ Run anyway**. Unsigned PyInstaller builds commonly trigger this.
+> The exe is unsigned, so Windows SmartScreen may warn you. Choose **More info → Run anyway**. Unsigned PyInstaller builds commonly trigger this.
 
 To start with Windows: press `Win + R`, run `shell:startup`, and drop a shortcut to the exe there.
 
@@ -66,7 +66,7 @@ python apple_music_presence.py
 
 The text after "Listening to" is the **name of your Discord application**.
 
-1. Open the [Discord Developer Portal](https://discord.com/developers/applications) â†’ **New Application**. Name it `Apple Music`.
+1. Open the [Discord Developer Portal](https://discord.com/developers/applications) → **New Application**. Name it `Apple Music`.
 2. Copy the **Application ID** (you do *not* need a bot).
 3. Either set an environment variable:
 
@@ -76,7 +76,7 @@ The text after "Listening to" is the **name of your Discord application**.
    ```
 
    or edit `client_id` in `CONFIG` at the top of `apple_music_presence.py`.
-4. *(Optional)* In **Rich Presence â†’ Art Assets**, upload an image named `apple_music`. It's used when no cover art is found.
+4. *(Optional)* In **Rich Presence → Art Assets**, upload an image named `apple_music`. It's used when no cover art is found.
 
 ## Configuration
 
@@ -90,12 +90,12 @@ Everything lives in the `CONFIG` dict at the top of [`source/apple_music_presenc
 | `storefronts` | `("ID","US","JP")` | Countries tried, in order, when searching for a track |
 | `show_button` | `True` | Show the "Listen on Apple Music" button |
 | `quality_label` | `"Lossless"` | Text shown after the artist. `""` to hide |
-| `show_lyrics` | `False` | Show the current synced lyric line (see notes below) |
+| `show_lyrics` | `False` | Show the current synced lyric line (see limitations below) |
 | `lyrics_gap` | `6.0` | Minimum seconds between lyric updates |
-| `lyrics_offset` | `0.5` | Shift lyric timing earlier (+) or later (âˆ’) |
+| `lyrics_offset` | `0.5` | Shift lyric timing earlier (+) or later (−) |
 | `source_filter` | `applemusic`, `itunes` | Which media apps count as a source |
 
-After changing `CONFIG` in the exe version, rebuild the exe (below).
+After changing `CONFIG`, rebuild the exe (below) if you use the exe version.
 
 ## Build the exe yourself
 
