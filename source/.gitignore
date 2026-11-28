@@ -1,6 +1,4 @@
 build/
 dist/
 __pycache__/
-*.exe
-!AppleMusicRPC.exe
 *.spec

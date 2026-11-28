@@ -1,6 +1,6 @@
 ﻿<div align="center">
 
-<img src="assets/icon.png" width="96" alt="Apple Music RPC icon" />
+<img src="source/icon.png" width="96" alt="Apple Music RPC icon" />
 
 # Apple Music RPC
 
@@ -57,6 +57,7 @@ To start with Windows: press `Win + R`, run `shell:startup`, and drop a shortcut
 ### Option B: run from source
 
 ```bash
+cd source
 pip install -r requirements.txt
 python apple_music_presence.py
 ```
@@ -79,7 +80,7 @@ The text after "Listening to" is the **name of your Discord application**.
 
 ## Configuration
 
-Everything lives in the `CONFIG` dict at the top of [`apple_music_presence.py`](apple_music_presence.py).
+Everything lives in the `CONFIG` dict at the top of [`source/apple_music_presence.py`](source/apple_music_presence.py).
 
 | Key | Default | What it does |
 | --- | --- | --- |
@@ -99,6 +100,7 @@ After changing `CONFIG` in the exe version, rebuild the exe (below).
 ## Build the exe yourself
 
 ```bash
+cd source
 pip install pyinstaller
 python -m PyInstaller --onefile --noconsole --name AppleMusicRPC --icon icon.ico --add-data "icon.ico;." --collect-submodules winrt --hidden-import pystray._win32 apple_music_presence.py
 ```
